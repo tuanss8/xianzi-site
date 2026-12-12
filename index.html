@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XIANZI — 1,111 Fairy Maidens | Free Mint on BNB Chain</title>
+<meta name="description" content="XIANZI: 1,111 fairy maidens on BNB Chain. Free allowlist mint, then public mint on OpenSea.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0810;--panel:#14101e;--gold:#c9a45c;--gold2:#e8cf94;--text:#f2ead8;--muted:#a99f8a;--line:#2a2338}
+body{background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.6}
+a{color:var(--gold2)}
+header{position:sticky;top:0;background:rgba(10,8,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:50}
+nav{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+.logo{font-size:26px;letter-spacing:6px;color:var(--gold2)}
+nav .links a{margin-left:22px;text-decoration:none;font-size:15px;letter-spacing:1px}
+.hero{text-align:center;padding:56px 20px 30px;background:radial-gradient(ellipse at 50% 0%,#241a3a 0%,var(--bg) 65%)}
+.hero h1{font-size:clamp(44px,8vw,84px);letter-spacing:14px;color:var(--gold2);font-weight:normal}
+.tagline{font-size:clamp(16px,2.6vw,22px);color:var(--muted);letter-spacing:2px;margin:8px 0 34px}
+.triptych{display:flex;justify-content:center;align-items:flex-end;gap:18px;max-width:900px;margin:auto}
+.triptych figure{flex:1}
+.triptych figure.center{flex:1.35}
+.triptych img{width:100%;border-radius:14px;border:1px solid var(--gold);display:block}
+.triptych figcaption{margin-top:10px;color:var(--gold2);letter-spacing:2px;font-size:14px}
+section{max-width:1200px;margin:auto;padding:56px 20px}
+h2{font-size:34px;letter-spacing:4px;color:var(--gold2);font-weight:normal;text-align:center;margin-bottom:12px}
+.sub{text-align:center;color:var(--muted);max-width:720px;margin:0 auto 36px}
+.rarity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px;text-align:center}
+.card .num{font-size:44px;color:var(--gold2)}
+.card .lbl{letter-spacing:3px;color:var(--muted);text-transform:uppercase;font-size:13px}
+.mint-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.mint-grid .card{text-align:left}
+.mint-grid h3{color:var(--gold2);letter-spacing:2px;margin-bottom:10px;font-weight:normal}
+.controls{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:26px}
+.controls input,.controls select{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:12px 16px;border-radius:10px;font-family:inherit;font-size:15px}
+.controls input{min-width:min(320px,80vw)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}
+.filters button{background:transparent;border:1px solid var(--gold);color:var(--gold2);padding:9px 20px;border-radius:999px;cursor:pointer;font-family:inherit;letter-spacing:1px}
+.filters button.active{background:var(--gold);color:#14101e}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .2s,border-color .2s}
+.item:hover{transform:translateY(-4px);border-color:var(--gold)}
+.item img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.item .meta{padding:12px 14px}
+.item .name{color:var(--gold2);letter-spacing:1px}
+.item .info{color:var(--muted);font-size:13px}
+#more{display:block;margin:34px auto 0;background:var(--gold);color:#14101e;border:none;padding:14px 42px;border-radius:999px;font-family:inherit;font-size:16px;letter-spacing:2px;cursor:pointer}
+#count{text-align:center;color:var(--muted);margin-bottom:18px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px}
+.faq summary{cursor:pointer;color:var(--gold2);letter-spacing:1px}
+.faq p{margin-top:10px;color:var(--muted)}
+footer{border-top:1px solid var(--line);text-align:center;padding:36px 20px;color:var(--muted)}
+.lightbox{position:fixed;inset:0;background:rgba(5,4,9,.94);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.lightbox.open{display:flex}
+.lb-inner{max-width:920px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.lb-inner img{width:100%;border-radius:16px;border:1px solid var(--gold)}
+.lb-info h3{font-size:40px;color:var(--gold2);font-weight:normal;letter-spacing:3px}
+.lb-info .k{color:var(--muted);letter-spacing:2px;text-transform:uppercase;font-size:13px;margin-bottom:14px}
+.lb-btns{margin-top:26px;display:flex;gap:12px}
+.lb-btns button,.lb-close{background:transparent;border:1px solid var(--gold);color:var(--gold2);padding:10px 24px;border-radius:999px;cursor:pointer;font-family:inherit}
+.lb-close{position:absolute;top:22px;right:22px;border-radius:50%;width:46px;height:46px;padding:0;font-size:18px}
+@media(max-width:700px){.lb-inner{grid-template-columns:1fr}.triptych{gap:8px}nav .links a{margin-left:12px;font-size:13px}}
+</style>
+</head>
+<body>
+<header><nav>
+<div class="logo">XIANZI</div>
+<div class="links"><a href="#rarity">Rarity</a><a href="#mint">Mint</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a></div>
+</nav></header>
+
+<div class="hero">
+<h1>XIANZI</h1>
+<p class="tagline">1,111 Fairy Maidens — Free Mint on BNB Chain</p>
+<div class="triptych">
+<figure><img src="assets/270.jpg" alt="Yinghai"><figcaption>YINGHAI · MYTHIC</figcaption></figure>
+<figure class="center"><img src="assets/68.jpg" alt="Yunling"><figcaption>YUNLING · MYTHIC</figcaption></figure>
+<figure><img src="assets/283.jpg" alt="Yazhen"><figcaption>YAZHEN · MYTHIC</figcaption></figure>
+</div>
+</div>
+
+<section id="rarity">
+<h2>RARITY</h2>
+<p class="sub">Every maiden is one of one — her own face, expression, hair, pose and style. Four rarity tiers across the collection of 1,111.</p>
+<div class="rarity-grid">
+<div class="card"><div class="num">10</div><div class="lbl">Mythic</div></div>
+<div class="card"><div class="num">36</div><div class="lbl">Legendary</div></div>
+<div class="card"><div class="num">301</div><div class="lbl">Epic</div></div>
+<div class="card"><div class="num">764</div><div class="lbl">Rare</div></div>
+</div>
+</section>
+
+<section id="mint">
+<h2>THE MINT</h2>
+<p class="sub">XIANZI mints on BNB Chain through OpenSea, in two phases.</p>
+<div class="mint-grid">
+<div class="card"><h3>PHASE 1 — ALLOWLIST</h3><p>Free mint for allowlisted wallets. Limit 1 per wallet, open for one day.</p></div>
+<div class="card"><h3>PHASE 2 — PUBLIC</h3><p>Public mint at $3 per NFT. Limit 1 per wallet, until the collection sells out.</p></div>
+<div class="card"><h3>WHERE</h3><p>OpenSea on BNB Chain. Connect a BNB Chain wallet, mint your maiden, and she is yours forever.</p></div>
+</div>
+</section>
+
+<section id="gallery">
+<h2>THE MAIDENS</h2>
+<p class="sub">Browse all 1,111 fairy maidens. Search by name or theme, or filter by rarity.</p>
+<div class="controls"><input id="search" type="text" placeholder="Search name or theme…"></div>
+<div class="filters" id="filters">
+<button data-r="All" class="active">All</button>
+<button data-r="Mythic">Mythic</button>
+<button data-r="Legendary">Legendary</button>
+<button data-r="Epic">Epic</button>
+<button data-r="Rare">Rare</button>
+</div>
+<p id="count"></p>
+<div class="gallery" id="grid"></div>
+<button id="more">SHOW MORE</button>
+</section>
+
+<section id="faq" class="faq">
+<h2>FAQ</h2>
+<details><summary>What is XIANZI?</summary><p>XIANZI (仙子, "fairy maiden") is a collection of 1,111 unique fairy maidens on BNB Chain. Each one has her own name, theme, face, expression, hairstyle, pose and outfit.</p></details>
+<details><summary>How do I mint?</summary><p>The mint runs on OpenSea (BNB Chain) in two phases: a free allowlist phase (1 per wallet, one day), then a public phase at $3 per NFT (1 per wallet).</p></details>
+<details><summary>How many are there?</summary><p>1,111 total — 10 Mythic, 36 Legendary, 301 Epic and 764 Rare.</p></details>
+<details><summary>Which chain and wallet?</summary><p>BNB Chain. Any wallet that supports BNB Chain and OpenSea works; you will need a small amount of BNB for gas.</p></details>
+</section>
+
+<footer>
+<p>XIANZI — 1,111 Fairy Maidens on BNB Chain</p>
+<p>Minting on OpenSea · Phase 1 free allowlist · Phase 2 public $3</p>
+</footer>
+
+<div class="lightbox" id="lightbox">
+<button class="lb-close" id="lbClose">✕</button>
+<div class="lb-inner">
+<img id="lbImg" src="" alt="">
+<div class="lb-info">
+<p class="k" id="lbKicker"></p>
+<h3 id="lbName"></h3>
+<p id="lbDesc"></p>
+<div class="lb-btns"><button id="lbPrev">← Previous</button><button id="lbNext">Next →</button></div>
+</div>
+</div>
+</div>
+
+<script src="data.js"></script>
+<script>
+const PAGE=60;let filtered=DATA.slice(),shown=0,rarity='All',query='',lbIndex=0;
+const grid=document.getElementById('grid'),count=document.getElementById('count'),more=document.getElementById('more');
+function apply(){
+  filtered=DATA.filter(d=>(rarity==='All'||d.rarity===rarity)&&(!query||d.character.toLowerCase().includes(query)||d.theme.toLowerCase().includes(query)));
+  shown=0;grid.innerHTML='';render();
+}
+function render(){
+  const next=filtered.slice(shown,shown+PAGE);
+  next.forEach(d=>{
+    const el=document.createElement('div');el.className='item';
+    el.innerHTML=`<img loading="lazy" src="assets/${d.token_id}.jpg" alt="${d.character}"><div class="meta"><div class="name">#${d.token_id} ${d.character}</div><div class="info">${d.theme} · ${d.rarity}</div></div>`;
+    el.onclick=()=>openLb(filtered.indexOf(d));
+    grid.appendChild(el);
+  });
+  shown+=next.length;
+  count.textContent=`Showing ${shown} of ${filtered.length} maidens`;
+  more.style.display=shown<filtered.length?'block':'none';
+}
+more.onclick=render;
+document.getElementById('search').oninput=e=>{query=e.target.value.trim().toLowerCase();apply();};
+document.getElementById('filters').onclick=e=>{
+  if(e.target.tagName!=='BUTTON')return;
+  document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));
+  e.target.classList.add('active');rarity=e.target.dataset.r;apply();
+};
+const lb=document.getElementById('lightbox');
+function openLb(i){lbIndex=i;showLb();lb.classList.add('open');}
+function showLb(){
+  const d=filtered[lbIndex];if(!d)return;
+  document.getElementById('lbImg').src=`assets/${d.token_id}.jpg`;
+  document.getElementById('lbKicker').textContent=`#${d.token_id} · ${d.theme} · Daily Outfit · ${d.rarity}`;
+  document.getElementById('lbName').textContent=d.character.toUpperCase();
+  document.getElementById('lbDesc').textContent=`${d.character} of the ${d.theme} theme, shown in her daily outfit. XIANZI #${d.token_id} of 1,111 — ${d.rarity} rarity.`;
+}
+document.getElementById('lbClose').onclick=()=>lb.classList.remove('open');
+lb.onclick=e=>{if(e.target===lb)lb.classList.remove('open');};
+document.getElementById('lbPrev').onclick=()=>{lbIndex=(lbIndex-1+filtered.length)%filtered.length;showLb();};
+document.getElementById('lbNext').onclick=()=>{lbIndex=(lbIndex+1)%filtered.length;showLb();};
+document.addEventListener('keydown',e=>{
+  if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')lb.classList.remove('open');
+  if(e.key==='ArrowLeft')document.getElementById('lbPrev').click();
+  if(e.key==='ArrowRight')document.getElementById('lbNext').click();
+});
+apply();
+</script>
+</body>
+</html>
