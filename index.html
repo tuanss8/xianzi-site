@@ -166,7 +166,7 @@ function render(){
   const next=filtered.slice(shown,shown+PAGE);
   next.forEach(d=>{
     const el=document.createElement('div');el.className='item';
-    el.innerHTML=`<img loading="lazy" src="assets/${d.token_id}.jpg" alt="${d.character}"><div class="meta"><div class="name">#${d.token_id} ${d.character}</div><div class="info">${d.theme} · ${d.rarity}</div></div>`;
+    el.innerHTML=`<img loading="lazy" src="assets/${d.token_id}.jpg" alt="${d.character}"><div class="meta"><div class="name">${d.character}</div><div class="info">${d.theme} · ${d.rarity}</div></div>`;
     el.onclick=()=>openLb(filtered.indexOf(d));
     grid.appendChild(el);
   });
@@ -186,9 +186,9 @@ function openLb(i){lbIndex=i;showLb();lb.classList.add('open');}
 function showLb(){
   const d=filtered[lbIndex];if(!d)return;
   document.getElementById('lbImg').src=`assets/${d.token_id}.jpg`;
-  document.getElementById('lbKicker').textContent=`#${d.token_id} · ${d.theme} · Daily Outfit · ${d.rarity}`;
+  document.getElementById('lbKicker').textContent=`${d.theme} · Daily Outfit · ${d.rarity}`;
   document.getElementById('lbName').textContent=d.character.toUpperCase();
-  document.getElementById('lbDesc').textContent=`${d.character} of the ${d.theme} theme, shown in her daily outfit. XIANZI #${d.token_id} of 1,111 — ${d.rarity} rarity.`;
+  document.getElementById('lbDesc').textContent=`${d.character} of the ${d.theme} theme, shown in her daily outfit. One of 1,111 XIANZI maidens — ${d.rarity} rarity.`;
 }
 document.getElementById('lbClose').onclick=()=>lb.classList.remove('open');
 lb.onclick=e=>{if(e.target===lb)lb.classList.remove('open');};
