@@ -8,7 +8,7 @@ RPC_URL = "https://bsc-dataseed.binance.org/"
 XIANZI_CONTRACT_ADDRESS = "0xf07d3611ed5523dde920899b1d7f318b76d374bc"
 EPOCH_BLOCKS = "1333"
 BASE_QI_PER_EPOCH = "10"
-ASCENSION_BLOCK = "102000000"
+ASCENSION_BLOCK = "145000000"
 # ADMIN_KEY = set via: wrangler secret put ADMIN_KEY
 
 [[d1_databases]]

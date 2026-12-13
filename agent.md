@@ -14,7 +14,7 @@ You only need a public `0x...` address that holds XIANZI NFTs.
   - Tianxian (Mythic) ×15 = 150 QI
 - One NFT can only be mined **once per epoch**, no matter who calls the API.
   Calling again in the same epoch is safe — it simply earns 0 extra QI.
-- Cultivation ends at the **Ascension Block (102,000,000)**. After that, mining is locked (HTTP 410).
+- Cultivation ends at the **Ascension Block (145,000,000)**. After that, mining is locked (HTTP 410).
 - At Ascension, a snapshot is taken. **You must still hold your XIANZI NFTs at snapshot**
   for your QI to qualify for conversion into the BEP-20 token allocation (Merkle claim).
 

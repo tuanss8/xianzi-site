@@ -23,7 +23,7 @@ function cfg(env) {
     contract: (env.XIANZI_CONTRACT_ADDRESS || "").toLowerCase(),
     epochBlocks: parseInt(env.EPOCH_BLOCKS || "1333"),
     baseQi: parseFloat(env.BASE_QI_PER_EPOCH || "10"),
-    ascension: parseInt(env.ASCENSION_BLOCK || "102000000"),
+    ascension: parseInt(env.ASCENSION_BLOCK || "145000000"),
   };
 }
 

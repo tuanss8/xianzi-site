@@ -5,7 +5,7 @@ export const sql = neon(process.env.DATABASE_URL);
 export const RARITY_MAP = JSON.parse(readFileSync(new URL("../rarity_map.json", import.meta.url)));
 export const MULT = { Rare: 1, Epic: 2.5, Legendary: 6, Mythic: 15 };
 export const CONTRACT = (process.env.XIANZI_CONTRACT_ADDRESS || "0xf07d3611ed5523dde920899b1d7f318b76d374bc").toLowerCase();
-export const EPOCH_BLOCKS = 1333, BASE_QI = 10, ASCENSION = 102000000;
+export const EPOCH_BLOCKS = 1333, BASE_QI = 10, ASCENSION = 145000000;
 const RPCS = ["https://bsc-dataseed.binance.org/","https://bsc-dataseed1.defibit.io/","https://rpc.ankr.com/bsc"];
 let cache = { block: 0, at: 0 };
 

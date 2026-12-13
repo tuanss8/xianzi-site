@@ -13,5 +13,5 @@ export const CONFIG = {
   BASE_QI_PER_EPOCH: 10,
   // Yuji=Rare, Lingji=Epic, Shennu=Legendary, Tianxian=Mythic
   RARITY_MULTIPLIER: { Rare: 1, Epic: 2.5, Legendary: 6, Mythic: 15 },
-  ASCENSION_BLOCK: 102000000,
+  ASCENSION_BLOCK: 145000000,
 };
