@@ -191,14 +191,14 @@ apply();
 </script>
 
 <audio id="bgm" src="music-loop.mp3" loop preload="auto"></audio>
-<button id="bgmBtn" style="position:fixed;right:18px;bottom:18px;z-index:90;background:rgba(20,16,30,.9);border:1px solid #c9a45c;color:#e8cf94;border-radius:999px;padding:10px 18px;font-family:Georgia,serif;letter-spacing:1px;cursor:pointer">♪ Music</button>
+<button id="bgmBtn" style="position:fixed;right:18px;bottom:18px;z-index:90;background:rgba(20,16,30,.9);border:1px solid #c9a45c;color:#e8cf94;border-radius:999px;padding:10px 18px;font-family:Georgia,serif;letter-spacing:1px;cursor:pointer">♪ Music: OFF</button>
 <script>
 (function(){var a=document.getElementById('bgm'),b=document.getElementById('bgmBtn');
 var started=false;
-function start(){if(started)return;a.play().then(function(){started=true;b.textContent='♪ Playing'}).catch(function(){})}
+function start(){if(started)return;a.play().then(function(){started=true;b.textContent='♪ Music: ON'}).catch(function(){})}
 start();
 ['pointerdown','keydown','touchstart','scroll'].forEach(function(ev){window.addEventListener(ev,start,{once:false,passive:true})});
-b.onclick=function(e){e.stopPropagation();if(a.paused){started=true;a.play();b.textContent='♪ Playing'}else{a.pause();started=true;b.textContent='♪ Music'}};})();
+b.onclick=function(e){e.stopPropagation();if(a.paused){started=true;a.play();b.textContent='♪ Music: ON'}else{a.pause();started=true;b.textContent='♪ Music: OFF'}};})();
 </script>
 </body>
 </html>
