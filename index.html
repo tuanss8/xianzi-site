@@ -189,5 +189,12 @@ document.addEventListener('keydown',e=>{
 });
 apply();
 </script>
+
+<audio id="bgm" src="music-loop.mp3" loop preload="auto"></audio>
+<button id="bgmBtn" style="position:fixed;right:18px;bottom:18px;z-index:90;background:rgba(20,16,30,.9);border:1px solid #c9a45c;color:#e8cf94;border-radius:999px;padding:10px 18px;font-family:Georgia,serif;letter-spacing:1px;cursor:pointer">♪ Music</button>
+<script>
+(function(){var a=document.getElementById('bgm'),b=document.getElementById('bgmBtn');
+b.onclick=function(){if(a.paused){a.play();b.textContent='♪ Playing'}else{a.pause();b.textContent='♪ Music'}};})();
+</script>
 </body>
 </html>
