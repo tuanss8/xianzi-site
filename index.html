@@ -61,6 +61,19 @@ footer{border-top:1px solid var(--line);text-align:center;padding:36px 20px;colo
 .lb-btns button,.lb-close{background:transparent;border:1px solid var(--gold);color:var(--gold2);padding:10px 24px;border-radius:999px;cursor:pointer;font-family:inherit}
 .lb-close{position:absolute;top:22px;right:22px;border-radius:50%;width:46px;height:46px;padding:0;font-size:18px}
 @media(max-width:700px){.lb-inner{grid-template-columns:1fr}.triptych{gap:8px}nav .links a{margin-left:12px;font-size:13px}}
+
+@media(max-width:700px){
+ nav{flex-wrap:wrap;justify-content:center;gap:6px}
+ nav .links{display:flex;flex-wrap:wrap;justify-content:center}
+ nav .links a{margin:0 8px;font-size:13px}
+ .hero h1{letter-spacing:6px}
+ section{padding:36px 14px}
+ .gallery{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+ .stats{grid-template-columns:1fr 1fr}
+ .row .btn{flex:1 1 100%;text-align:center}
+ pre{font-size:11px}
+ table{font-size:12px}
+}
 </style>
 </head>
 <body>
