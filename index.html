@@ -66,7 +66,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:36px 20px;colo
 <body>
 <header><nav>
 <div class="logo">XIANZI</div>
-<div class="links"><a href="#rarity">Rarity</a><a href="#mint">Mint</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a></div>
+<div class="links"><a href="#rarity">Rarity</a><a href="#mint">Mint</a><a href="#faq">FAQ</a></div>
 </nav></header>
 
 <div class="hero">
@@ -100,21 +100,6 @@ footer{border-top:1px solid var(--line);text-align:center;padding:36px 20px;colo
 </div>
 </section>
 
-<section id="gallery">
-<h2>THE MAIDENS</h2>
-<p class="sub">Browse all 1,111 fairy maidens. Search by name or theme, or filter by rarity.</p>
-<div class="controls"><input id="search" type="text" placeholder="Search name or theme…"></div>
-<div class="filters" id="filters">
-<button data-r="All" class="active">All</button>
-<button data-r="Mythic">Mythic</button>
-<button data-r="Legendary">Legendary</button>
-<button data-r="Epic">Epic</button>
-<button data-r="Rare">Rare</button>
-</div>
-<p id="count"></p>
-<div class="gallery" id="grid"></div>
-<button id="more">SHOW MORE</button>
-</section>
 
 <section id="faq" class="faq">
 <h2>FAQ</h2>
@@ -129,66 +114,8 @@ footer{border-top:1px solid var(--line);text-align:center;padding:36px 20px;colo
 <p>Minting on OpenSea · Phase 1 free allowlist · Phase 2 public $3</p>
 </footer>
 
-<div class="lightbox" id="lightbox">
-<button class="lb-close" id="lbClose">✕</button>
-<div class="lb-inner">
-<img id="lbImg" src="" alt="">
-<div class="lb-info">
-<p class="k" id="lbKicker"></p>
-<h3 id="lbName"></h3>
-<p id="lbDesc"></p>
-<div class="lb-btns"><button id="lbPrev">← Previous</button><button id="lbNext">Next →</button></div>
-</div>
 </div>
 </div>
 
-<script src="data.js"></script>
-<script>
-const PAGE=60;let filtered=DATA.slice(),shown=0,rarity='All',query='',lbIndex=0;
-const grid=document.getElementById('grid'),count=document.getElementById('count'),more=document.getElementById('more');
-function apply(){
-  filtered=DATA.filter(d=>(rarity==='All'||d.rarity===rarity)&&(!query||d.character.toLowerCase().includes(query)||d.theme.toLowerCase().includes(query)));
-  shown=0;grid.innerHTML='';render();
-}
-function render(){
-  const next=filtered.slice(shown,shown+PAGE);
-  next.forEach(d=>{
-    const el=document.createElement('div');el.className='item';
-    el.innerHTML=`<img loading="lazy" src="assets/${d.token_id}.jpg" alt="${d.character}"><div class="meta"><div class="name">#${d.token_id} ${d.character}</div><div class="info">${d.theme} · ${d.rarity}</div></div>`;
-    el.onclick=()=>openLb(filtered.indexOf(d));
-    grid.appendChild(el);
-  });
-  shown+=next.length;
-  count.textContent=`Showing ${shown} of ${filtered.length} maidens`;
-  more.style.display=shown<filtered.length?'block':'none';
-}
-more.onclick=render;
-document.getElementById('search').oninput=e=>{query=e.target.value.trim().toLowerCase();apply();};
-document.getElementById('filters').onclick=e=>{
-  if(e.target.tagName!=='BUTTON')return;
-  document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));
-  e.target.classList.add('active');rarity=e.target.dataset.r;apply();
-};
-const lb=document.getElementById('lightbox');
-function openLb(i){lbIndex=i;showLb();lb.classList.add('open');}
-function showLb(){
-  const d=filtered[lbIndex];if(!d)return;
-  document.getElementById('lbImg').src=`assets/${d.token_id}.jpg`;
-  document.getElementById('lbKicker').textContent=`#${d.token_id} · ${d.theme} · Daily Outfit · ${d.rarity}`;
-  document.getElementById('lbName').textContent=d.character.toUpperCase();
-  document.getElementById('lbDesc').textContent=`${d.character} of the ${d.theme} theme, shown in her daily outfit. XIANZI #${d.token_id} of 1,111 — ${d.rarity} rarity.`;
-}
-document.getElementById('lbClose').onclick=()=>lb.classList.remove('open');
-lb.onclick=e=>{if(e.target===lb)lb.classList.remove('open');};
-document.getElementById('lbPrev').onclick=()=>{lbIndex=(lbIndex-1+filtered.length)%filtered.length;showLb();};
-document.getElementById('lbNext').onclick=()=>{lbIndex=(lbIndex+1)%filtered.length;showLb();};
-document.addEventListener('keydown',e=>{
-  if(!lb.classList.contains('open'))return;
-  if(e.key==='Escape')lb.classList.remove('open');
-  if(e.key==='ArrowLeft')document.getElementById('lbPrev').click();
-  if(e.key==='ArrowRight')document.getElementById('lbNext').click();
-});
-apply();
-</script>
 </body>
 </html>
