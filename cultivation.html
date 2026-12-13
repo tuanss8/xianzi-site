@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XIANZI — Cultivation</title>
+<meta name="description" content="Cultivate QI with your XIANZI maidens. One epoch every 1,333 BNB Chain blocks. No gas, no private key.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0810;--panel:#14101e;--gold:#c9a45c;--gold2:#e8cf94;--text:#f2ead8;--muted:#a99f8a;--line:#2a2338}
+body{background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.6}
+a{color:var(--gold2)}
+header{position:sticky;top:0;background:rgba(10,8,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:50}
+nav{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+.logo{font-size:26px;letter-spacing:6px;color:var(--gold2);text-decoration:none}
+nav .links a{margin-left:22px;text-decoration:none;font-size:15px;letter-spacing:1px}
+.hero{text-align:center;padding:48px 20px 10px;background:radial-gradient(ellipse at 50% 0%,#241a3a 0%,var(--bg) 65%)}
+.hero h1{font-size:clamp(36px,7vw,64px);letter-spacing:10px;color:var(--gold2);font-weight:normal}
+.tagline{color:var(--muted);letter-spacing:2px;margin:8px 0 20px}
+section{max-width:1000px;margin:auto;padding:28px 20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;margin-bottom:18px}
+.card h3{color:var(--gold2);letter-spacing:2px;margin-bottom:12px;font-weight:normal}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;text-align:center}
+.stat .num{font-size:30px;color:var(--gold2)}
+.stat .lbl{letter-spacing:2px;color:var(--muted);text-transform:uppercase;font-size:12px}
+.bar{height:10px;background:#241a3a;border-radius:999px;overflow:hidden;margin:14px 0 6px}
+.bar div{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0%}
+input{width:100%;background:#0d0a16;border:1px solid var(--line);color:var(--text);padding:13px 16px;border-radius:10px;font-family:monospace;font-size:14px;margin-bottom:12px}
+.btn{background:var(--gold);color:#14101e;border:none;padding:13px 30px;border-radius:999px;font-family:inherit;font-size:15px;letter-spacing:2px;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--gold);color:var(--gold2)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+pre{background:#0d0a16;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--gold2);letter-spacing:1px;font-weight:normal}
+.muted{color:var(--muted)} .qi{color:var(--gold2);font-size:20px}
+footer{border-top:1px solid var(--line);text-align:center;padding:32px 20px;color:var(--muted)}
+@media(max-width:700px){nav .links a{margin-left:12px;font-size:13px}}
+</style>
+</head>
+<body>
+<header><nav>
+<a class="logo" href="index.html">XIANZI</a>
+<div class="links"><a href="index.html#rarity">Rarity</a><a href="index.html#mint">Mint</a><a href="cultivation.html">Cultivation</a><a href="index.html#faq">FAQ</a></div>
+</nav></header>
+
+<div class="hero">
+<h1>CULTIVATION</h1>
+<p class="tagline">Mine QI with your maidens — one epoch every 1,333 BNB blocks</p>
+</div>
+
+<section>
+<div class="card">
+<h3>LIVE CHAIN &amp; ASCENSION</h3>
+<div class="stats">
+<div class="stat"><div class="num" id="block">—</div><div class="lbl">BNB Block</div></div>
+<div class="stat"><div class="num" id="epoch">—</div><div class="lbl">Epoch</div></div>
+<div class="stat"><div class="num" id="nextEpoch">—</div><div class="lbl">Blocks to next epoch</div></div>
+<div class="stat"><div class="num" id="season">—</div><div class="lbl">Season</div></div>
+</div>
+<div class="bar"><div id="ascBar"></div></div>
+<p class="muted" id="ascText">Ascension Block 102,000,000</p>
+</div>
+
+<div class="card">
+<h3>CULTIVATE</h3>
+<p class="muted" style="margin-bottom:12px">Paste your wallet address. No gas, no private key — QI = 10 × rarity multiplier per NFT, once per epoch. Yuji ×1 · Lingji ×2.5 · Shennu ×6 · Tianxian ×15.</p>
+<input id="addr" placeholder="0x..." autocomplete="off">
+<div class="row">
+<button class="btn" id="cultivateBtn">Cultivate Epoch Now</button>
+<button class="btn ghost" id="connectBtn">Connect Wallet</button>
+</div>
+<div id="result" style="margin-top:16px"></div>
+</div>
+
+<div class="card">
+<h3>LET YOUR AI AGENT CULTIVATE FOR YOU</h3>
+<p class="muted">Your agent only needs your public address. One call per epoch (~10 minutes).</p>
+<pre id="curlCmd">curl -X POST https://xianzi-nft.vercel.app/api/cultivate \
+  -H "Content-Type: application/json" \
+  -d '{"address":"0xYOUR_WALLET_ADDRESS"}'</pre>
+<div class="row">
+<button class="btn ghost" id="copyBtn">Copy curl</button>
+<a class="btn ghost" href="agent.md" style="text-decoration:none">Read /agent.md</a>
+</div>
+</div>
+
+<div class="card">
+<h3>TOP CULTIVATORS</h3>
+<div id="leaderboard"><p class="muted">Loading…</p></div>
+</div>
+
+<div class="card" id="claimCard" style="display:none">
+<h3>ASCENSION CLAIM</h3>
+<p class="muted">Ascension reached. Check your BEP-20 token allocation with your wallet address above.</p>
+<div class="row" style="margin-top:12px"><button class="btn" id="claimBtn">Check Allocation</button></div>
+<div id="claimResult" style="margin-top:14px"></div>
+</div>
+</section>
+
+<footer>XIANZI 仙子 — 1,111 Fairy Maidens on BNB Chain</footer>
+
+<script>
+const API = ""; // same-origin; Worker routes /api/*
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n).toLocaleString("en-US");
+
+async function loadStatus(){
+  try{
+    const s = await (await fetch(API+"/api/status")).json();
+    $("block").textContent = fmt(s.currentBlock);
+    $("epoch").textContent = fmt(s.currentEpoch);
+    $("nextEpoch").textContent = fmt(s.blocksUntilNextEpoch);
+    $("season").textContent = s.seasonActive ? "Active" : "Ascended";
+    const pct = Math.min(100, s.currentBlock / s.ascensionBlock * 100);
+    $("ascBar").style.width = pct + "%";
+    $("ascText").textContent = "Ascension Block " + fmt(s.ascensionBlock) +
+      " · " + fmt(s.blocksUntilAscension) + " blocks remaining · " +
+      fmt(s.totalQiMined) + " QI mined by " + fmt(s.activeCultivators) + " cultivators";
+    if(!s.seasonActive) $("claimCard").style.display = "block";
+  }catch(e){ $("season").textContent = "Offline"; }
+}
+async function loadLeaderboard(){
+  try{
+    const d = await (await fetch(API+"/api/leaderboard?limit=100")).json();
+    if(!d.leaderboard.length){ $("leaderboard").innerHTML = '<p class="muted">No cultivators yet. Be the first.</p>'; return; }
+    $("leaderboard").innerHTML = "<table><tr><th>#</th><th>Wallet</th><th>Total QI</th><th>Epochs</th></tr>" +
+      d.leaderboard.map(r=>`<tr><td>${r.rank}</td><td style="font-family:monospace">${r.address.slice(0,6)}…${r.address.slice(-4)}</td><td>${fmt(r.total_qi)}</td><td>${r.epochs_mined}</td></tr>`).join("") + "</table>";
+  }catch(e){ $("leaderboard").innerHTML = '<p class="muted">Leaderboard unavailable.</p>'; }
+}
+$("connectBtn").onclick = async () => {
+  if(!window.ethereum){ alert("No wallet found. Paste your address instead."); return; }
+  const accs = await window.ethereum.request({method:"eth_requestAccounts"});
+  if(accs && accs[0]) $("addr").value = accs[0];
+};
+$("cultivateBtn").onclick = async () => {
+  const address = $("addr").value.trim();
+  if(!/^0x[0-9a-fA-F]{40}$/.test(address)){ $("result").innerHTML = '<p class="muted">Enter a valid 0x address.</p>'; return; }
+  $("cultivateBtn").disabled = true;
+  try{
+    const r = await fetch(API+"/api/cultivate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({address})});
+    const d = await r.json();
+    if(!r.ok){ $("result").innerHTML = '<p class="muted">'+(d.error||"Failed")+"</p>"; return; }
+    $("result").innerHTML =
+      `<p class="qi">+${fmt(d.qiEarnedThisEpoch)} QI this epoch · Total ${fmt(d.totalQi)} QI</p>` +
+      (d.minedTokens.length
+        ? "<table><tr><th>Token</th><th>Rarity</th><th>QI</th></tr>" +
+          d.minedTokens.map(t=>`<tr><td>#${t.tokenId}</td><td>${t.rarity}</td><td>${t.qi}</td></tr>`).join("") + "</table>"
+        : '<p class="muted">No new QI — either no XIANZI held, or this epoch is already mined. Next epoch in '+fmt(d.nextEpochInBlocks)+' blocks.</p>');
+    loadStatus(); loadLeaderboard();
+  }catch(e){ $("result").innerHTML = '<p class="muted">Network error. Try again.</p>'; }
+  finally{ $("cultivateBtn").disabled = false; }
+};
+$("copyBtn").onclick = () => { navigator.clipboard.writeText($("curlCmd").textContent); $("copyBtn").textContent = "Copied"; setTimeout(()=>$("copyBtn").textContent="Copy curl",1500); };
+$("claimBtn").onclick = async () => {
+  const address = $("addr").value.trim();
+  if(!/^0x[0-9a-fA-F]{40}$/.test(address)){ $("claimResult").innerHTML = '<p class="muted">Enter your address above first.</p>'; return; }
+  const d = await (await fetch(API+"/api/wallet/"+address)).json();
+  $("claimResult").innerHTML = d.ascensionClaim && d.ascensionClaim.qualified
+    ? `<p class="qi">Allocation: ${fmt(d.ascensionClaim.tokenAllocation)} tokens · Qualified QI: ${fmt(d.ascensionClaim.qualifiedQi)}</p>`
+    : '<p class="muted">No allocation for this wallet.</p>';
+};
+loadStatus(); loadLeaderboard();
+setInterval(loadStatus, 15000);
+</script>
+</body>
+</html>
