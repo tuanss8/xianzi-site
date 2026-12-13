@@ -70,9 +70,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:32px 20px;colo
 <div class="row">
 <button class="btn" id="cultivateBtn">Cultivate Epoch Now</button>
 <button class="btn ghost" id="connectBtn">Connect Wallet</button>
-<a class="btn ghost" style="text-decoration:none" href="https://metamask.app.link/dapp/xianzi-nft.vercel.app/cultivation.html">MetaMask App</a>
-<a class="btn ghost" style="text-decoration:none" href="https://link.trustwallet.com/open_url?coin_id=60&url=https%3A%2F%2Fxianzi-nft.vercel.app%2Fcultivation.html">Trust Wallet App</a>
-<a class="btn ghost" style="text-decoration:none" href="https://www.okx.com/download">OKX App</a>
+<button class="btn ghost" id="walletPickerBtn">Choose Wallet</button>
 </div>
 <div id="result" style="margin-top:16px"></div>
 </div>
@@ -184,6 +182,39 @@ var wasOn=false;try{wasOn=sessionStorage.getItem('bgmOn')==='1'}catch(e){}
 start();
 ['pointerdown','keydown','touchstart','scroll'].forEach(function(ev){window.addEventListener(ev,start,{passive:true})});
 b.onclick=function(e){e.stopPropagation();if(a.paused){started=true;a.play();b.textContent='♪ Music: ON'}else{a.pause();started=true;b.textContent='♪ Music: OFF'}save();};})();
+</script>
+
+<div id="walletModal" style="position:fixed;inset:0;background:rgba(5,4,9,.9);display:none;align-items:center;justify-content:center;z-index:120;padding:20px">
+<div style="background:#14101e;border:1px solid #c9a45c;border-radius:16px;padding:26px;max-width:380px;width:100%">
+<h3 style="color:#e8cf94;letter-spacing:2px;font-weight:normal;margin-bottom:16px">CONNECT WALLET</h3>
+<div id="walletList" style="display:grid;gap:10px"></div>
+<button id="walletClose" style="margin-top:16px;width:100%;background:transparent;border:1px solid #2a2338;color:#a99f8a;border-radius:999px;padding:11px;font-family:inherit;cursor:pointer">Cancel</button>
+</div></div>
+<script>
+(function(){
+var page='xianzi-nft.vercel.app/cultivation.html', enc=encodeURIComponent('https://'+page);
+var wallets=[
+ ['MetaMask','https://metamask.app.link/dapp/'+page],
+ ['Trust Wallet','https://link.trustwallet.com/open_url?coin_id=60&url='+enc],
+ ['OKX Wallet','https://www.okx.com/download'],
+ ['Binance Web3','https://www.binance.com/en/web3wallet'],
+ ['Coinbase Wallet','https://go.cb-w.com/dapp?cb_url='+enc],
+ ['TokenPocket','https://www.tokenpocket.pro/'],
+ ['SafePal','https://www.safepal.com/'],
+ ['Bitget Wallet','https://web3.bitget.com/'],
+ ['Rabby','https://rabby.io/']
+];
+var list=document.getElementById('walletList');
+wallets.forEach(function(w){
+ var a=document.createElement('a');a.textContent=w[0];a.href=w[1];
+ a.style.cssText='display:block;text-align:center;border:1px solid #c9a45c;color:#e8cf94;border-radius:999px;padding:11px;text-decoration:none;letter-spacing:1px';
+ list.appendChild(a);
+});
+var m=document.getElementById('walletModal');
+document.getElementById('walletPickerBtn').onclick=function(){m.style.display='flex'};
+document.getElementById('walletClose').onclick=function(){m.style.display='none'};
+m.onclick=function(e){if(e.target===m)m.style.display='none'};
+})();
 </script>
 </body>
 </html>
