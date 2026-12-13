@@ -130,9 +130,13 @@ async function loadLeaderboard(){
   }catch(e){ $("leaderboard").innerHTML = '<p class="muted">Leaderboard unavailable.</p>'; }
 }
 $("connectBtn").onclick = async () => {
-  if(!window.ethereum){ alert("No wallet found. Paste your address instead."); return; }
-  const accs = await window.ethereum.request({method:"eth_requestAccounts"});
-  if(accs && accs[0]) $("addr").value = accs[0];
+  const eth = window.ethereum;
+  if(!eth){ $("result").innerHTML = '<p class="muted">Wallet tidak terdeteksi di browser ini. Buka halaman ini di browser yang ada MetaMask-nya, atau paste alamat wallet-mu manual.</p>'; return; }
+  try{
+    const provider = eth.providers ? (eth.providers.find(p=>p.isMetaMask) || eth.providers[0]) : eth;
+    const accs = await provider.request({method:"eth_requestAccounts"});
+    if(accs && accs[0]){ $("addr").value = accs[0]; $("result").innerHTML = '<p class="muted">Wallet terhubung: '+accs[0]+'</p>'; }
+  }catch(e){ $("result").innerHTML = '<p class="muted">Koneksi ditolak/gagal: '+(e.message||e)+'. Cek popup MetaMask, atau paste alamat manual.</p>'; }
 };
 $("cultivateBtn").onclick = async () => {
   const address = $("addr").value.trim();
